@@ -778,4 +778,15 @@ describe('dialog', () => {
     expect(document.querySelector('.rc-dialog')).toBeTruthy();
     expect(document.querySelector('.rc-dialog-close')).toBeFalsy();
   });
+
+  it('should not crash and not display closeIcon when closable is null', () => {
+    render(<Dialog closable={null as any} visible />);
+
+    act(() => {
+      jest.runAllTimers();
+    });
+
+    expect(document.querySelector('.rc-dialog')).toBeTruthy();
+    expect(document.querySelector('.rc-dialog-close')).toBeFalsy();
+  });
 });

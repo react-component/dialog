@@ -111,7 +111,7 @@ const Panel = React.forwardRef<PanelRef, PanelProps>((props, ref) => {
   }, [closable, closeIcon, prefixCls]);
 
   const ariaProps = pickAttrs(closableObj, { aria: true, data: true });
-  const closeBtnIsDisabled = typeof closable === 'object' && closable.disabled;
+  const closeBtnIsDisabled = typeof closable === 'object' && closable !== null && closable.disabled;
 
   const closerNode = closable ? (
     <button
