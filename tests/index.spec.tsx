@@ -699,7 +699,7 @@ describe('dialog', () => {
     expect(document.querySelector('.rc-dialog-mask')).toHaveStyle('background: yellow');
     expect(document.querySelector('.rc-dialog-container')).toHaveStyle('background: orange');
     expect(document.querySelector('.rc-dialog-title')).toHaveStyle('background: orange');
-    expect(document.querySelector('.rc-dialog-close')).toHaveStyle('color: red');
+    expect(document.querySelector('.rc-dialog-close')).toHaveStyle('color: rgb(255, 0, 0)');
   });
 
   it('should warning', () => {
