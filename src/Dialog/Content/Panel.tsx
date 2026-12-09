@@ -93,6 +93,11 @@ const Panel = React.forwardRef<PanelRef, PanelProps>((props, ref) => {
       <div
         className={clsx(`${prefixCls}-title`, modalClassNames?.title)}
         id={ariaId}
+        // The title labels the dialog (`aria-labelledby`) and is also exposed as a heading so
+        // assistive technologies can list and navigate to it (WCAG 1.3.1). `role` keeps the
+        // DOM and the class names unchanged for existing styles.
+        role="heading"
+        aria-level={2}
         style={{ ...modalStyles?.title }}
       >
         {title}

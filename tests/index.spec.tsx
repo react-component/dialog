@@ -248,6 +248,31 @@ describe('dialog', () => {
     expect(document.querySelector('.rc-dialog-header').textContent).toBe('bamboo');
   });
 
+  describe('title semantics', () => {
+    it('exposes the title as a heading that labels the dialog', () => {
+      render(<Dialog visible title="bamboo" />);
+
+      const dialog = document.querySelector('[role="dialog"]');
+      const heading = document.querySelector('[role="heading"]');
+
+      expect(heading).toHaveTextContent('bamboo');
+      expect(heading).toHaveAttribute('aria-level', '2');
+      // Same element as before: class names and DOM structure are stable
+      expect(heading).toHaveClass('rc-dialog-title');
+      expect(heading.parentElement).toHaveClass('rc-dialog-header');
+      // The dialog is labelled by the heading
+      expect(heading.id).toBeTruthy();
+      expect(dialog).toHaveAttribute('aria-labelledby', heading.id);
+    });
+
+    it('does not render a heading or a label without title', () => {
+      render(<Dialog visible />);
+
+      expect(document.querySelector('[role="heading"]')).toBeFalsy();
+      expect(document.querySelector('[role="dialog"]')).not.toHaveAttribute('aria-labelledby');
+    });
+  });
+
   it('render footer correctly', () => {
     render(<Dialog visible footer="test" />);
     expect(document.querySelector('.rc-dialog-footer').textContent).toBe('test');

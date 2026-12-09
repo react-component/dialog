@@ -73,8 +73,10 @@ exports[`dialog should render correct 1`] = `
           class="rc-dialog-header"
         >
           <div
+            aria-level="2"
             class="rc-dialog-title"
             id="test-id"
+            role="heading"
           >
             Default
           </div>
@@ -122,8 +124,10 @@ exports[`dialog should support classNames 1`] = `
           class="rc-dialog-header custom-header"
         >
           <div
+            aria-level="2"
             class="rc-dialog-title"
             id="test-id"
+            role="heading"
           >
             Default
           </div>
@@ -181,8 +185,10 @@ exports[`dialog should support styles 1`] = `
           style="background: red;"
         >
           <div
+            aria-level="2"
             class="rc-dialog-title"
             id="test-id"
+            role="heading"
             style="background: orange;"
           >
             Default
