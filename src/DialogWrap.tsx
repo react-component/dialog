@@ -28,11 +28,12 @@ const DialogWrap: React.FC<IDialogPropTypes> = (props) => {
   } = props;
   const { scrollLock: _, ...restProps } = props;
   const [animatedVisible, setAnimatedVisible] = React.useState<boolean>(visible);
+  const [preloaded, setPreloaded] = React.useState(false);
 
   const refContext = React.useMemo(() => ({ panel: panelRef }), [panelRef]);
 
   const onEsc: PortalProps['onEsc'] = ({ top, event }) => {
-    if (top && keyboard) {
+    if (visible && top && keyboard) {
       event.stopPropagation();
       onClose?.(event);
       return;
@@ -45,6 +46,12 @@ const DialogWrap: React.FC<IDialogPropTypes> = (props) => {
     }
   }, [visible]);
 
+  // With autoDestroy disabled the portal stays mounted after the first open.
+  // Keeping it open just to pre-render would also keep it on the Escape stack.
+  React.useEffect(() => {
+    setPreloaded(!!forceRender);
+  }, [forceRender]);
+
   // Destroy on close will remove wrapped div
   if (!forceRender && destroyOnHidden && !animatedVisible) {
     return null;
@@ -53,7 +60,7 @@ const DialogWrap: React.FC<IDialogPropTypes> = (props) => {
   return (
     <RefContext.Provider value={refContext}>
       <Portal
-        open={visible || forceRender || animatedVisible}
+        open={visible || animatedVisible || (forceRender && !preloaded)}
         onEsc={onEsc}
         autoDestroy={false}
         getContainer={getContainer}
