@@ -425,6 +425,32 @@ describe('dialog', () => {
   });
 
   describe('focusTriggerAfterClose', () => {
+    it.each([false, true])(
+      'restores focus for an iframe dialog (parent trigger: %s)',
+      (fromParent) => {
+        const frame = document.body.appendChild(document.createElement('iframe'));
+        const doc = frame.contentDocument;
+        const origin = fromParent ? document : doc;
+        const trigger = origin.body.appendChild(origin.createElement('button'));
+        trigger.focus();
+        const { rerender, unmount } = render(<Dialog getContainer={doc.body} visible />);
+
+        try {
+          jest.runAllTimers();
+          const close = doc.querySelector<HTMLButtonElement>('.rc-dialog-close');
+          close.focus();
+          expect(doc.activeElement).toBe(close);
+          rerender(<Dialog getContainer={doc.body} visible={false} />);
+          jest.runAllTimers();
+          expect(origin.activeElement).toBe(trigger);
+        } finally {
+          unmount();
+          trigger.remove();
+          frame.remove();
+        }
+      },
+    );
+
     it('should focus trigger after close dialog', () => {
       const Demo: React.FC = () => {
         const [visible, setVisible] = React.useState(false);

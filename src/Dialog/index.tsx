@@ -7,6 +7,12 @@ import { getMotionName } from '../util';
 import Content, { type ContentRef } from './Content';
 import Mask from './Mask';
 
+function getActiveElement(wrapper: HTMLElement | null) {
+  // A portal can be mounted in an iframe while its trigger is in the parent.
+  const owner = wrapper?.ownerDocument;
+  return (owner?.hasFocus() ? owner : document).activeElement;
+}
+
 const Dialog: React.FC<IDialogPropTypes> = (props) => {
   const {
     prefixCls = 'rc-dialog',
@@ -58,13 +64,14 @@ const Dialog: React.FC<IDialogPropTypes> = (props) => {
   const ariaId = useId();
 
   function saveLastOutSideActiveElementRef() {
-    if (!contains(wrapperRef.current, document.activeElement)) {
-      lastOutSideActiveElementRef.current = document.activeElement as HTMLElement;
+    const activeElement = getActiveElement(wrapperRef.current);
+    if (!contains(wrapperRef.current, activeElement)) {
+      lastOutSideActiveElementRef.current = activeElement as HTMLElement;
     }
   }
 
   function focusDialogContent() {
-    if (!contains(wrapperRef.current, document.activeElement)) {
+    if (!contains(wrapperRef.current, getActiveElement(wrapperRef.current))) {
       contentRef.current?.focus();
     }
   }
