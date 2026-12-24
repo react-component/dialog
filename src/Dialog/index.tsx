@@ -58,13 +58,15 @@ const Dialog: React.FC<IDialogPropTypes> = (props) => {
   const ariaId = useId();
 
   function saveLastOutSideActiveElementRef() {
-    if (!contains(wrapperRef.current, document.activeElement)) {
-      lastOutSideActiveElementRef.current = document.activeElement as HTMLElement;
+    const wrapper = wrapperRef.current;
+    if (wrapper && !contains(wrapper, wrapper.ownerDocument.activeElement)) {
+      lastOutSideActiveElementRef.current = wrapper.ownerDocument.activeElement as HTMLElement;
     }
   }
 
   function focusDialogContent() {
-    if (!contains(wrapperRef.current, document.activeElement)) {
+    const wrapper = wrapperRef.current;
+    if (wrapper && !contains(wrapper, wrapper.ownerDocument.activeElement)) {
       contentRef.current?.focus();
     }
   }
