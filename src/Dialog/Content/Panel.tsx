@@ -106,13 +106,12 @@ const Panel = React.forwardRef<PanelRef, PanelProps>((props, ref) => {
   ) : null;
 
   const closableObj = useMemo(() => {
-    if (typeof closable === 'object' && closable !== null) {
-      return closable;
-    }
-    if (closable) {
-      return { closeIcon: closeIcon ?? <span className={`${prefixCls}-close-x`} /> };
-    }
-    return {};
+    const options = typeof closable === 'object' && closable !== null ? closable : {};
+    const defaultIcon = closeIcon ?? <span className={`${prefixCls}-close-x`} />;
+    return {
+      ...options,
+      closeIcon: options.closeIcon === undefined ? defaultIcon : options.closeIcon,
+    };
   }, [closable, closeIcon, prefixCls]);
 
   const ariaProps = pickAttrs(closableObj, { aria: true, data: true });

@@ -730,6 +730,27 @@ describe('dialog', () => {
     spy.mockRestore();
   });
 
+  it('keeps the default close icon when only button attributes are supplied', () => {
+    render(<Dialog visible closable={{ 'aria-label': 'Dismiss' }} />);
+    expect(document.querySelector('.rc-dialog-close')).toHaveAttribute('aria-label', 'Dismiss');
+    expect(document.querySelector('.rc-dialog-close-x')).toBeTruthy();
+  });
+
+  it('uses the top-level icon unless the close options specify one', () => {
+    const { rerender } = render(
+      <Dialog visible closeIcon="custom" closable={{ disabled: true }} />,
+    );
+    const button = document.querySelector('.rc-dialog-close');
+    expect(button).toHaveTextContent('custom');
+    expect(button).toBeDisabled();
+
+    rerender(<Dialog visible closeIcon="custom" closable={{ closeIcon: 'override' }} />);
+    expect(button).toHaveTextContent('override');
+
+    rerender(<Dialog visible closeIcon="custom" closable={{ closeIcon: null }} />);
+    expect(button).toBeEmptyDOMElement();
+  });
+
   it('support aria-* and data-* in closable', () => {
     const onClose = jest.fn();
     const onClick = jest.fn();
