@@ -122,6 +122,7 @@ const Dialog: React.FC<IDialogPropTypes> = (props) => {
 
   function onWrapperMouseDown(e: React.MouseEvent) {
     mouseDownOnMaskRef.current = e.target === wrapperRef.current;
+    wrapProps?.onMouseDown?.(e);
   }
 
   // ========================= Effect =========================
@@ -171,9 +172,9 @@ const Dialog: React.FC<IDialogPropTypes> = (props) => {
         className={clsx(`${prefixCls}-wrap`, wrapClassName, modalClassNames?.wrapper)}
         ref={wrapperRef}
         onClick={onWrapperClick}
-        onMouseDown={onWrapperMouseDown}
         style={mergedStyle}
         {...wrapProps}
+        onMouseDown={onWrapperMouseDown}
       >
         <Content
           {...props}
