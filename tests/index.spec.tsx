@@ -203,6 +203,21 @@ describe('dialog', () => {
     expect(onClose).not.toHaveBeenCalled();
   });
 
+  it('still closes on a mask click with wrapProps.onMouseDown', () => {
+    const onClose = jest.fn();
+    const onMouseDown = jest.fn();
+    render(<Dialog visible onClose={onClose} wrapProps={{ onMouseDown }} />);
+
+    const mask = document.querySelector('.rc-dialog-wrap');
+    fireEvent.mouseDown(mask);
+    fireEvent.mouseUp(mask);
+    fireEvent.click(mask);
+
+    expect(onMouseDown).toHaveBeenCalledTimes(1);
+    expect(onMouseDown.mock.calls[0][0].target).toBe(mask);
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
   it('should not close when dragging from content to mask', () => {
     const onClose = jest.fn();
     const { getByText } = render(
