@@ -168,6 +168,21 @@ describe('dialog', () => {
     expect(onClose).toHaveBeenCalled();
   });
 
+  it('keeps the dialog open when a child handles Escape', () => {
+    const onClose = jest.fn();
+    const { getByRole } = render(
+      <Dialog onClose={onClose} visible>
+        <input onKeyDown={(event) => event.preventDefault()} />
+      </Dialog>,
+    );
+
+    fireEvent.keyDown(getByRole('textbox'), { key: 'Escape' });
+    expect(onClose).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(getByRole('dialog'), { key: 'Escape' });
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
   it('mask to close', () => {
     const onClose = jest.fn();
     const { rerender } = render(<Dialog onClose={onClose} visible />);
@@ -728,6 +743,27 @@ describe('dialog', () => {
       `Warning: wrapClassName is deprecated, please use classNames instead.`,
     );
     spy.mockRestore();
+  });
+
+  it('keeps the default close icon when only button attributes are supplied', () => {
+    render(<Dialog visible closable={{ 'aria-label': 'Dismiss' }} />);
+    expect(document.querySelector('.rc-dialog-close')).toHaveAttribute('aria-label', 'Dismiss');
+    expect(document.querySelector('.rc-dialog-close-x')).toBeTruthy();
+  });
+
+  it('uses the top-level icon unless the close options specify one', () => {
+    const { rerender } = render(
+      <Dialog visible closeIcon="custom" closable={{ disabled: true }} />,
+    );
+    const button = document.querySelector('.rc-dialog-close');
+    expect(button).toHaveTextContent('custom');
+    expect(button).toBeDisabled();
+
+    rerender(<Dialog visible closeIcon="custom" closable={{ closeIcon: 'override' }} />);
+    expect(button).toHaveTextContent('override');
+
+    rerender(<Dialog visible closeIcon="custom" closable={{ closeIcon: null }} />);
+    expect(button).toBeEmptyDOMElement();
   });
 
   it('support aria-* and data-* in closable', () => {

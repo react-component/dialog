@@ -33,7 +33,7 @@ const DialogWrap: React.FC<IDialogPropTypes> = (props) => {
   const refContext = React.useMemo(() => ({ panel: panelRef }), [panelRef]);
 
   const onEsc: PortalProps['onEsc'] = ({ top, event }) => {
-    if (visible && top && keyboard) {
+    if (visible && top && keyboard && !event.defaultPrevented) {
       event.stopPropagation();
       onClose?.(event);
       return;
