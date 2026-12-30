@@ -168,6 +168,21 @@ describe('dialog', () => {
     expect(onClose).toHaveBeenCalled();
   });
 
+  it('keeps the dialog open when a child handles Escape', () => {
+    const onClose = jest.fn();
+    const { getByRole } = render(
+      <Dialog onClose={onClose} visible>
+        <input onKeyDown={(event) => event.preventDefault()} />
+      </Dialog>,
+    );
+
+    fireEvent.keyDown(getByRole('textbox'), { key: 'Escape' });
+    expect(onClose).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(getByRole('dialog'), { key: 'Escape' });
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
   it('mask to close', () => {
     const onClose = jest.fn();
     const { rerender } = render(<Dialog onClose={onClose} visible />);
